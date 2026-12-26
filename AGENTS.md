@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack Start with the existing root layout and home route; this is a single-page company landing page.
+- Keep private contact writes in server functions and store submissions in Lovable Cloud; visitors must not read submissions.
+- Use semantic design tokens in src/styles.css and CDN asset pointers for brand imagery to keep visuals consistent and the repository lightweight.
