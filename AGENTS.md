@@ -30,6 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project architecture
-- Use TanStack Start with the existing root layout and home route; this is a single-page company landing page.
+- Use TanStack Start with the existing root layout and home route; the company landing page has a separate systems presentation route so QR codes can open a dedicated page.
 - Keep private contact writes in server functions and store submissions in Lovable Cloud; visitors must not read submissions.
 - Use semantic design tokens in src/styles.css and CDN asset pointers for brand imagery to keep visuals consistent and the repository lightweight.
