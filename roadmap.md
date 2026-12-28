@@ -6,7 +6,7 @@
 - [x] Verificar a página em computador e celular.
 
 ## Revisão do conteúdo e portfólio
-- [ ] Enriquecer conteúdo com desafios do negócio e etapas de trabalho.
-- [ ] Trocar o portfólio por celular flutuante com QR code e malha escura.
-- [ ] Criar a página de apresentação dos sistemas.
-- [ ] Verificar navegação, QR code e visual em computador e celular.
+- [x] Enriquecer conteúdo com desafios do negócio e etapas de trabalho.
+- [x] Trocar o portfólio por celular flutuante com QR code e malha escura.
+- [x] Criar a página de apresentação dos sistemas.
+- [x] Verificar navegação, QR code e visual em computador e celular.
