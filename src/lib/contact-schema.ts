@@ -1,7 +1,13 @@
-import { z } from 'zod';
+import { z } from "zod";
+
+import { digitos, telefoneValido } from "@/lib/telefone";
+
 export const contactSchema = z.object({
-  name: z.string().trim().min(2, 'Informe seu nome.').max(100),
-  email: z.string().trim().email('Informe um e-mail válido.').max(254),
-  message: z.string().trim().min(10, 'Conte um pouco mais sobre sua ideia.').max(5000),
-  trap: z.string().max(200).default(''),
+  name: z.string().trim().min(2, "Informe seu nome.").max(100),
+  phone: z
+    .string()
+    .refine(telefoneValido, "Informe um WhatsApp com DDD, como (17) 99999-9999.")
+    .transform(digitos),
+  message: z.string().trim().min(10, "Conte um pouco mais sobre o que você precisa.").max(4900),
+  trap: z.string().max(200).default(""),
 });

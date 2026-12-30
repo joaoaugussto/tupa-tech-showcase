@@ -1,40 +1,61 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
-import { useServerFn } from '@tanstack/react-start';
-import { useMutation } from '@tanstack/react-query';
-import { ArrowUpRight, ArrowRight, Code2, Layers3, Zap, Check, Menu, X, Wrench, Building2, ShieldCheck, Mail, Send, Sparkles, Terminal, CircleCheck, Globe2 } from 'lucide-react';
-import logo from '@/assets/tupatech-logo.png.asset.json';
-import mascot from '@/assets/mascot-working.png.asset.json';
-import welcome from '@/assets/mascot-welcome.png.asset.json';
-import { Dashboard } from '@/components/system-dashboard';
-import { PortfolioPhone } from '@/components/portfolio-phone';
-import { sendContact } from '@/lib/contact.functions';
-import { contactSchema } from '@/lib/contact-schema';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
-export const Route = createFileRoute('/')({
-  head: () => ({ meta: [{title:'TupãTech — Sua ideia. Nossa tecnologia.'},{name:'description',content:'Software sob medida, sistemas de gestão e experiências digitais. Conheça a TupãTech e transforme sua próxima ideia em realidade.'},{property:'og:title',content:'TupãTech — Sua ideia. Nossa tecnologia.'},{property:'og:description',content:'Tecnologia com propósito. Sistemas feitos para transformar o seu negócio.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}] }),
+import { Contato } from "@/components/site/contato";
+import type { Cor } from "@/components/site/cor";
+import { Diferenciais } from "@/components/site/diferenciais";
+import { Funcoes } from "@/components/site/faixa";
+import { Fundo } from "@/components/site/fundo";
+import { Hero } from "@/components/site/hero";
+import { Navegacao, Rodape } from "@/components/site/moldura";
+import { ligarRolagem } from "@/components/site/rolagem";
+import { Sobre } from "@/components/site/sobre";
+import { Vitrine } from "@/components/site/vitrine";
+import { SITE_URL } from "@/lib/site";
+
+const titulo = "Tupã Tech: do rascunho ao sistema";
+const descricao =
+  "Você conta como o seu negócio funciona. A Tupã Tech desenha, constrói e coloca o sistema para rodar.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: titulo },
+      { name: "description", content: descricao },
+      { property: "og:title", content: titulo },
+      { property: "og:description", content: descricao },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:image", content: `${SITE_URL}/og.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:locale", content: "pt_BR" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `${SITE_URL}/og.jpg` },
+    ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
+  }),
   component: Home,
 });
-const navigation = [['Início','inicio'],['Sobre nós','sobre'],['Soluções','solucoes'],['Portfólio','portfolio'],['Contato','contato']] as const;
-function Brand(){return <a href="#inicio" className="brand" aria-label="TupãTech, início"><img src={logo.url} width="44" height="44" alt=""/><span>tupã<span className="brand-accent">tech</span><span className="brand-dot">.</span></span></a>}
-function Label({children}:{children:React.ReactNode}){return <div className="eyebrow"><span/>{children}</div>}
 
-function Home(){
- const [menu,setMenu]=useState(false);const [active,setActive]=useState('inicio');const [ready,setReady]=useState(false);const [error,setError]=useState('');
- const submit=useServerFn(sendContact);const mutation=useMutation({mutationFn:submit});
- useEffect(()=>{setReady(true);const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');if(entry.target.id)setActive(entry.target.id)}})},{threshold:.15});document.querySelectorAll('.reveal, section[id]').forEach(el=>observer.observe(el));return()=>observer.disconnect()},[]);
- function submitForm(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const form=new FormData(e.currentTarget);const input=contactSchema.safeParse({name:form.get('name'),email:form.get('email'),message:form.get('message'),trap:form.get('website')??''});if(!input.success){setError(input.error.issues[0]?.message??'Confira os campos.');return}setError('');mutation.mutate({data:input.data});}
- return <div data-client-ready={ready} className="site-shell"><header className="header"><div className="container header-inner"><Brand/><nav className={menu?'nav open':'nav'} aria-label="Navegação principal">{navigation.map(([name,id])=><a className={active===id?'active':''} href={`#${id}`} key={id} onClick={()=>setMenu(false)}>{name}</a>)}</nav><a className="button primary header-cta" href="#contato">Vamos conversar <ArrowUpRight size={16}/></a><button className="menu-toggle" aria-label={menu?'Fechar menu':'Abrir menu'} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header>
- <main><section id="inicio" className="hero"><div className="hero-grid" aria-hidden="true"/><div className="aurora aurora-one"/><div className="aurora aurora-two"/><div className="container hero-content"><div className="hero-copy"><div className="availability"><i/> TECNOLOGIA COM PROPÓSITO</div><h1>Sua ideia.<br/>Nossa <span className="gradient-text">tecnologia.</span><br/>Novas possibilidades<span className="text-primary">.</span></h1><p>Transformamos desafios em soluções digitais.<br className="desktop-break"/> Sistemas sob medida para levar o seu negócio<br className="desktop-break"/> a um novo patamar.</p><div className="hero-actions"><a className="button primary" href="#contato">Tire sua ideia do papel <ArrowUpRight size={18}/></a><a className="button text-button" href="#portfolio">Explore nossos projetos <ArrowRight size={17}/></a></div><div className="hero-benefits"><span><Check/> Feito para você</span><span><Check/> Pensado para crescer</span><span><Check/> De ponta a ponta</span></div></div><div className="hero-visual"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="code-tag"><Terminal size={15}/><span>ideia.transformar()</span><i/></div><div className="hero-screen"><Dashboard/></div><img className="hero-mascot" src={mascot.url} width="415" height="475" alt="Mascote capivara da TupãTech trabalhando em um notebook" fetchPriority="high"/><div className="floating-note"><span className="note-icon"><Zap size={19}/></span><div><strong>Da ideia à realidade.</strong><span>É aqui que acontece.</span></div><CircleCheck size={16}/></div><span className="visual-coordinate">CRIATIVIDADE + CÓDIGO + PROPÓSITO</span></div></div><div className="container hero-bottom"><span>Desenvolvimento brasileiro. Possibilidades sem limites.</span><a href="#sobre">Conheça a TupãTech <span>↓</span></a></div></section>
- <div className="expertise-strip"><div className="container expertise-inner"><span>IDEIAS QUE GANHAM VIDA</span><strong><Code2/> Software sob medida</strong><i/><strong><Globe2/> Experiências web</strong><i/><strong><Layers3/> Sistemas de gestão</strong><i/><strong><Zap/> Automação inteligente</strong></div></div>
- <section id="sobre" className="section container"><div className="about-layout reveal"><div><Label>ESSÊNCIA TUPÃTECH</Label><h2>Mais do que código.<br/>Uma conexão com<br/><span className="text-muted-foreground">o seu próximo passo.</span></h2></div><div className="about-copy"><p>Acreditamos que a melhor tecnologia é aquela que faz sentido para as pessoas que a usam.</p><p>Por isso, mergulhamos na realidade do seu negócio para criar soluções que simplificam o dia a dia, conectam processos e abrem novas possibilidades.</p><a className="inline-link" href="#contato">Vamos construir algo juntos <ArrowUpRight size={17}/></a><div className="about-signature"><img src={logo.url} width="38" height="38" alt="Emblema TupãTech" loading="lazy"/><span>Raízes brasileiras.<br/><strong>Visão de futuro.</strong></span></div></div></div></section>
- <section className="container business-section"><div className="business-intro reveal"><Label>RECONHECE ALGUM DESSES DESAFIOS?</Label><h2>Seu negócio cresceu.<br/><span className="text-muted-foreground">Sua rotina acompanhou?</span></h2><p>Não é sobre usar tecnologia por usar. É sobre dar à sua equipe ferramentas para trabalhar melhor.</p></div><div className="business-grid">{[{icon:Layers3,title:'Informações espalhadas',text:'Clientes em uma planilha, tarefas no caderno e atualizações em conversas. Reúna o que importa em um fluxo mais claro.'},{icon:Zap,title:'Retrabalho todos os dias',text:'Copiar dados e repetir tarefas consome tempo. Integrações podem conectar etapas que hoje dependem de trabalho manual.'},{icon:ShieldCheck,title:'Pouca visão da operação',text:'Acompanhar serviços, projetos e pendências fica mais simples quando a informação está organizada e acessível.'}].map(item=><article className="business-card reveal" key={item.title}><item.icon size={22}/><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section>
- <section id="solucoes" className="section solutions-section"><div className="container"><div className="section-heading reveal"><div><Label>O QUE FAZEMOS</Label><h2>Tecnologia que se adapta.<br/><span className="text-muted-foreground">Ao seu negócio. Ao seu futuro.</span></h2></div><p>Da primeira conversa à evolução contínua,<br/>estamos com você em cada etapa.</p></div><div className="service-grid">{[{icon:Code2,n:'01',title:'Software sob medida',text:'Sua empresa é única. Seu sistema também pode ser. Criamos soluções que se encaixam nos seus processos.',tags:'Sistemas web · Plataformas · Integrações'},{icon:Layers3,n:'02',title:'Sistemas de gestão',text:'Menos tarefas repetitivas. Mais controle. Organize sua operação com ferramentas simples e eficientes.',tags:'Operação · Gestão · Resultados'},{icon:Zap,n:'03',title:'Automação & integração',text:'Conectamos ferramentas e automatizamos rotinas para que sua equipe foque no que realmente importa.',tags:'Fluxos inteligentes · APIs · Produtividade'}].map(s=><a href="#contato" className="service-card reveal" key={s.n}><div className="service-top"><s.icon size={25}/><span>/{s.n}</span></div><h3>{s.title}</h3><p>{s.text}</p><div className="service-bottom"><span>{s.tags}</span><ArrowUpRight size={19}/></div></a>)}</div></div></section>
- <section id="portfolio" className="section container portfolio-section"><div className="section-heading reveal"><div><Label>IDEIAS EM MOVIMENTO</Label><h2>Menos papel.<br/><span className="text-muted-foreground">Mais possibilidades para o seu negócio.</span></h2></div><p>Conheça os sistemas que conectam<br/>a sua rotina ao próximo passo.</p></div><div className="portfolio-portal reveal"><div className="woven-mesh" aria-hidden="true"/><div className="portal-copy"><span className="project-category">TECNOLOGIA QUE CABE NA SUA ROTINA</span><h3>Seu próximo passo<br/>está a um <span className="gradient-text">scan.</span></h3><p>Cadernos, planilhas e informações espalhadas não precisam limitar o seu negócio. Conheça o MechUp e o Carnegie e descubra uma nova maneira de organizar sua operação.</p><div className="portal-products"><div><Wrench size={20}/><span><strong>MechUp</strong>Gestão de oficinas</span></div><div><Building2 size={20}/><span><strong>Carnegie</strong>Gestão de obras</span></div></div><Link to="/sistemas" className="button primary">Explorar nossos sistemas <ArrowUpRight size={18}/></Link><span className="portal-hint">No celular? Toque no botão. No computador? Escaneie o QR.</span></div><PortfolioPhone/></div></section>
- <section className="section process-section"><div className="container"><div className="section-heading reveal"><div><Label>DO PRIMEIRO OLÁ AO PRÓXIMO PASSO</Label><h2>Uma ideia não precisa<br/><span className="text-muted-foreground">nascer com todas as respostas.</span></h2></div><p>Um caminho claro para transformar<br/>necessidades em soluções.</p></div><div className="process-grid">{[{n:'01',title:'Entender antes de criar',text:'Conversamos sobre sua rotina, as dificuldades da equipe e o que você quer alcançar. A tecnologia começa com as perguntas certas.'},{n:'02',title:'Desenhar o caminho',text:'Organizamos prioridades, escopo e etapas. Você entende o que será feito e como cada escolha se conecta ao seu negócio.'},{n:'03',title:'Construir em parceria',text:'Transformamos a proposta em uma experiência digital, alinhando funcionalidades e uso real ao longo do desenvolvimento.'},{n:'04',title:'Evoluir com a operação',text:'Depois da entrega, avaliamos os próximos passos: melhorias, integrações e novas necessidades conforme o negócio evolui.'}].map(step=><article className="process-card reveal" key={step.n}><span>{step.n}<ArrowRight size={18}/></span><h3>{step.title}</h3><p>{step.text}</p></article>)}</div></div></section>
- <section className="section difference-section"><div className="container difference-layout"><div className="reveal"><Label>DO SEU LADO, DE VERDADE</Label><h2>Um parceiro de tecnologia.<br/><span className="gradient-text">Não apenas um fornecedor.</span></h2><p>Entendemos, construímos e evoluímos.<br/>Porque a entrega é só o começo.</p><a className="button outline" href="#contato">Conheça o nosso jeito de trabalhar <ArrowUpRight size={17}/></a></div><div className="difference-list">{[{icon:Sparkles,title:'Sua necessidade vem primeiro',text:'Sem soluções engessadas. Cada decisão começa com o que faz sentido para você.'},{icon:Code2,title:'Tecnologia de verdade',text:'Desempenho, segurança e uma experiência pensada para quem vai usar.'},{icon:ArrowUpRight,title:'Evolução contínua',text:'Construímos uma base preparada para acompanhar os próximos passos do seu negócio.'}].map((d,i)=><div className="difference-item reveal" key={d.title}><span className="difference-icon"><d.icon size={24}/></span><div><span className="step-label">0{i+1}</span><h3>{d.title}</h3><p>{d.text}</p></div></div>)}</div></div></section>
- <section className="section container faq-section"><div className="reveal"><Label>SEM COMPLICAÇÃO</Label><h2>Uma boa conversa<br/>começa sem dúvidas.</h2><p>O que você precisa saber antes<br/>de dar o próximo passo.</p></div><Accordion type="single" collapsible className="faq-list reveal">{[['Vocês desenvolvem sistemas para qualquer setor?','Sim. Nosso ponto de partida é entender os desafios e processos do seu negócio, independentemente do setor, para avaliar a melhor solução.'],['Como começa um projeto com a TupãTech?','Tudo começa com uma conversa. Você apresenta sua ideia e suas necessidades; juntos, definimos o escopo, as etapas e uma proposta para o projeto.'],['Já tenho um sistema. Vocês podem ajudar?','Podemos avaliar seu sistema atual e conversar sobre melhorias, novas funcionalidades e integrações. Cada cenário é analisado individualmente.'],['Como posso conhecer o MechUp ou o Carnegie?','Acesse a página de sistemas pelo botão do portfólio ou pelo QR code. Lá você encontra uma apresentação de cada solução. Para uma conversa sobre a sua operação, envie uma mensagem pelo formulário.']].map(([q,a],i)=><AccordionItem value={`faq-${i}`} key={q}><AccordionTrigger>{q}</AccordionTrigger><AccordionContent>{a}</AccordionContent></AccordionItem>)}</Accordion></section>
- <section id="contato" className="section contact-section"><div className="container contact-layout"><div className="contact-copy reveal"><Label>VAMOS TIRAR DO PAPEL?</Label><h2>Sua próxima grande ideia<br/>pode começar <span className="gradient-text">aqui.</span></h2><p>Conte o que você tem em mente.<br/>A gente ajuda a encontrar o caminho.</p><a className="contact-email" href="mailto:tupatech2@gmail.com"><Mail size={17}/> tupatech2@gmail.com <ArrowUpRight size={16}/></a><div className="contact-mascot"><img src={welcome.url} alt="Mascote TupãTech apontando para o formulário de contato" width="465" height="515" loading="lazy"/><span>Grandes soluções começam<br/>com um simples <strong>“olá”.</strong><svg viewBox="0 0 100 40" aria-hidden="true"><path d="M2 8 Q55 50 90 15 M78 16 L90 15 L85 27" fill="none" stroke="currentColor" strokeWidth="2"/></svg></span></div></div><div className="contact-card reveal">{mutation.data?.ok?<div className="success-message" role="status"><CircleCheck size={45}/><h3>Ideia recebida!</h3><p>Sua mensagem foi registrada. Obrigado por conversar com a TupãTech.</p><button className="button outline" onClick={()=>mutation.reset()}>Enviar outra mensagem <ArrowRight size={17}/></button></div>:<form onSubmit={submitForm}><h3>Vamos construir algo incrível?</h3><p>Preencha os campos e conte sua ideia.</p><div className="field-row"><label>Seu nome<input name="name" required minLength={2} maxLength={100} placeholder="Como podemos te chamar?" autoComplete="name"/></label><label>Seu e-mail<input name="email" required type="email" maxLength={254} placeholder="voce@empresa.com" autoComplete="email"/></label></div><label>Sobre a sua ideia<textarea name="message" required minLength={10} maxLength={5000} placeholder="Qual desafio podemos resolver juntos?" rows={4}/></label><div className="trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div>{(error||mutation.isError||mutation.data?.ok===false)&&<p role="alert" className="form-error">{error||'Não foi possível enviar agora. Tente novamente.'}</p>}<button className="button primary submit-button" disabled={mutation.isPending||!ready} type="submit">{mutation.isPending?'Enviando sua ideia…':'Vamos conversar'}<Send size={17}/></button><span className="form-note"><ShieldCheck size={13}/> Seus dados serão usados apenas para este contato.</span></form>}</div></div></section></main>
- <footer className="footer"><div className="container"><div className="footer-top"><Brand/><p>Tecnologia com raízes.<br/>Soluções sem limites.</p><a href="#inicio" aria-label="Voltar ao início">De volta ao topo <ArrowUpRight size={17}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} TupãTech. Todos os direitos reservados.</span><span>Feito com propósito, no Brasil. <span className="brazil-dot"/></span><a href="mailto:tupatech2@gmail.com">tupatech2@gmail.com</a></div></div></footer></div>
+export function Home() {
+  const [cor, setCor] = useState<Cor>("verde");
+
+  useEffect(ligarRolagem, []);
+
+  return (
+    <div className="site" data-cor={cor}>
+      <Fundo cor={cor} />
+      <Navegacao />
+      <main>
+        <Hero />
+        <Funcoes />
+        <Sobre mudar={setCor} />
+        <Vitrine mudar={setCor} />
+        <Diferenciais mudar={setCor} />
+        <Contato mudar={setCor} />
+      </main>
+      <Rodape />
+    </div>
+  );
 }
