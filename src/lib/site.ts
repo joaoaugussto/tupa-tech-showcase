@@ -3,10 +3,8 @@ export const EMAIL = "tupatech2@gmail.com";
 export const INSTAGRAM = "https://www.instagram.com/tupasolutions";
 export const WHATSAPP_NUMERO = "5517996433083";
 
-/** Endereço público do site. Com domínio próprio, defina VITE_SITE_URL. */
-export const SITE_URL: string = (
-  import.meta.env["VITE_SITE_URL"] ?? "https://tupa-tech-showcase.lovable.app"
-).replace(/\/$/, "");
+/** Endereço público do site, definido no vite.config.ts. */
+export const SITE_URL: string = String(import.meta.env["VITE_SITE_URL"]).replace(/\/$/, "");
 
 export const whatsapp = (texto: string) =>
   `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;

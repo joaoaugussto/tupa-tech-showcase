@@ -1073,10 +1073,6 @@ html.lenis {
   color: oklch(0.7 0.018 158);
   opacity: 1;
 }
-.cartao .armadilha {
-  position: absolute;
-  left: -9999px;
-}
 .erro {
   grid-column: 1 / -1;
   color: oklch(0.83 0.12 30);
