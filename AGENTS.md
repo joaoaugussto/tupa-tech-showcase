@@ -4,4 +4,4 @@
 - O formulário de contato monta a mensagem e abre o WhatsApp da Tupã Tech (`src/lib/site.ts`).
 - O visual fica em `src/site.css`, com os tokens em `src/styles.css`.
 - Componentes copiados do React Bits ficam em `src/components/reactbits`.
-- Hospedagem: Vercel, com as regras em `vercel.json`. Segredos nunca entram no repositório.
+- Hospedagem: regras prontas em `netlify.toml` e em `vercel.json`. Segredos nunca entram no repositório.

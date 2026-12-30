@@ -1,0 +1,19 @@
+[build]
+  command = "bun run build"
+  publish = "dist/client"
+
+[[redirects]]
+  from = "/sistemas"
+  to = "/#sistemas"
+  status = 302
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
